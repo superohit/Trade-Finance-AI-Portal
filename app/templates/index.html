@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Trade Finance AI Operational Portal</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: { mono: ['JetBrains Mono','Courier New','monospace'], display: ['Inter','sans-serif'] }
+    }
+  }
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  body { background:#070a13; color:#f3f4f6; font-family:'Inter',sans-serif; }
+  .animate-pulse-slow { animation: pulse 2s cubic-bezier(0.4,0,0.6,1) infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.5} }
+  .animate-spin { animation: spin 1s linear infinite; }
+  @keyframes spin { to{transform:rotate(360deg)} }
+  .animate-bounce { animation: bounce 1s infinite; }
+  @keyframes bounce { 0%,100%{transform:translateY(-25%);animation-timing-function:cubic-bezier(0.8,0,1,1)} 50%{transform:none;animation-timing-function:cubic-bezier(0,0,0.2,1)} }
+  .animate-ping { animation: ping 1s cubic-bezier(0,0,0.2,1) infinite; }
+  @keyframes ping { 75%,100%{transform:scale(2);opacity:0} }
+  .tab-panel { display:none; }
+  .tab-panel.active { display:block; }
+  .fade-in { animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+  input[type=number]::-webkit-inner-spin-button { -webkit-appearance:none; }
+  ::-webkit-scrollbar { width:4px; } ::-webkit-scrollbar-track { background:#111827; } ::-webkit-scrollbar-thumb { background:#374151; border-radius:2px; }
+  .risk-bar { transition: width 0.5s ease; }
+  .toggle-knob { transition: transform 0.2s; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="border-b border-[#111827] bg-[#0c1222] px-6 py-4 sticky top-0 z-40">
+  <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+    <div class="flex items-center gap-3">
+      <div class="p-2 bg-blue-500/10 border border-blue-500/30 rounded-lg text-blue-400">
+        <svg class="w-6 h-6 animate-pulse-slow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+      </div>
+      <div>
+        <h1 class="text-xl font-display font-medium text-white tracking-tight">TRADE FINANCE AI OPERATIONAL PORTAL</h1>
+        <p class="text-xs text-gray-400 font-mono">COMPLIANCE GUARD &bull; WATCHLIST MONITORING &bull; GENERATIVE RAG CONVERTOR</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-4">
+      <div class="flex items-center gap-2 bg-[#080d19] border border-gray-800 rounded-full px-3 py-1 text-xs">
+        <div class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse-slow"></div>
+        <span class="text-gray-300 font-mono">ONLINE CORE</span>
+      </div>
+      <div class="flex items-center gap-2 bg-[#080d19] border border-gray-800 rounded-full px-3 py-1 text-xs">
+        <svg class="w-3.5 h-3.5 text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+        <span class="text-gray-300 font-mono">PORT: 3000</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- MAIN -->
+<main class="max-w-7xl mx-auto px-4 py-8">
+
+  <!-- TABS -->
+  <div class="flex border-b border-gray-800 mb-8 overflow-hidden rounded-t-lg bg-[#0a0f1d] p-1 border-t border-x">
+    <button id="tab-btn-compliance" onclick="switchTab('compliance')"
+      class="flex-1 flex items-center justify-center gap-2 py-3.5 text-sm font-medium transition-all bg-[#111827] text-blue-400 border-b-2 border-blue-500">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+      COMPLIANCE GUARD WORKSPACE
+    </button>
+    <button id="tab-btn-rag" onclick="switchTab('rag')"
+      class="flex-1 flex items-center justify-center gap-2 py-3.5 text-sm font-medium transition-all text-gray-400 hover:text-white">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+      REGULATORY KNOWLEDGE RAG ENGINE
+    </button>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════ COMPLIANCE TAB -->
+  <div id="tab-compliance" class="tab-panel active fade-in">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+      <!-- LEFT COLUMN -->
+      <div class="lg:col-span-6 flex flex-col gap-6">
+
+        <!-- PRESETS -->
+        <div class="bg-[#0c1222] border border-[#1e293b] rounded-xl p-5">
+          <div class="flex items-center gap-2 mb-3">
+            <svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            <h3 class="text-sm font-medium text-white uppercase tracking-wider font-display">Simulation Control Bench</h3>
+          </div>
+          <p class="text-xs text-gray-400 mb-4">Trigger test scenarios to evaluate statutory rule matrices and dynamic OFAC/TBML compliance outputs.</p>
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="loadPreset('safe')" class="p-2.5 bg-[#111c32]/40 hover:bg-[#111c32] border border-emerald-500/20 hover:border-emerald-500/40 rounded-lg text-left transition text-xs flex justify-between items-center">
+              <span>🟢 Safe Metal Trade</span><span class="text-[10px] bg-emerald-500/10 text-emerald-400 px-1.5 py-0.5 rounded">PASSED</span>
+            </button>
+            <button onclick="loadPreset('sanction')" class="p-2.5 bg-[#1d141b]/40 hover:bg-[#1d141b] border border-red-500/20 hover:border-red-500/40 rounded-lg text-left transition text-xs flex justify-between items-center">
+              <span>🔴 Watchlist Block</span><span class="text-[10px] bg-red-500/10 text-red-400 px-1.5 py-0.5 rounded">REJECTED</span>
+            </button>
+            <button onclick="loadPreset('ports')" class="p-2.5 bg-[#1d1a15]/40 hover:bg-[#1d1a15] border border-amber-500/20 hover:border-amber-500/40 rounded-lg text-left transition text-xs flex justify-between items-center">
+              <span>🟡 Port Sanctions</span><span class="text-[10px] bg-amber-500/10 text-amber-400 px-1.5 py-0.5 rounded">REVIEW</span>
+            </button>
+            <button onclick="loadPreset('highvalue')" class="p-2.5 bg-[#131722]/40 hover:bg-[#131722] border border-blue-500/20 hover:border-blue-500/40 rounded-lg text-left transition text-xs flex justify-between items-center">
+              <span>🔵 High-Value Inflow</span><span class="text-[10px] bg-blue-500/10 text-blue-400 px-1.5 py-0.5 rounded">AML WATCH</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- WATCHLIST -->
+        <div class="bg-[#0c1222] border border-[#1e293b] rounded-xl p-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-3 border-b border-gray-800 pb-2.5 gap-2">
+            <div class="flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-amber-500 animate-pulse-slow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+              <h3 class="text-xs font-semibold text-white uppercase tracking-wider font-display">Compliance Watchlist Ledger</h3>
+            </div>
+            <label class="flex items-center gap-2 cursor-pointer select-none">
+              <span class="text-[10px] text-gray-400 font-mono">AUTHORIZED OFFICER</span>
+              <div class="relative" onclick="toggleAuth()">
+                <div id="auth-track" class="w-8 h-4 rounded-full transition-colors bg-amber-500"></div>
+                <div id="auth-knob" class="toggle-knob absolute top-0.5 left-0.5 bg-white w-3 h-3 rounded-full translate-x-4"></div>
+              </div>
+            </label>
+          </div>
+          <p class="text-[11px] text-gray-400 mb-4 leading-relaxed">Exposures and legal blockages ledger. Compliance desks can add, modify, or remove globally sanctioned counterparties here to trigger instant statutory rejections during active checks.</p>
+          <div id="watchlist-msg" class="hidden text-xs mb-3 px-3.5 py-2 rounded-lg font-mono"></div>
+          <form onsubmit="handleWatchlistSubmit(event)" class="flex gap-2 mb-4">
+            <input id="watchlist-input" type="text" placeholder="e.g. VANDELAY GLOBAL INC"
+              class="flex-1 bg-[#111827] border border-gray-800 focus:border-blue-500 rounded-lg px-3 py-1.5 text-xs text-gray-100 placeholder-gray-600 focus:outline-none" required/>
+            <button id="watchlist-submit-btn" type="submit" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition bg-blue-600 hover:bg-blue-500 text-white">Add Entity</button>
+            <button id="watchlist-cancel-btn" type="button" onclick="cancelEdit()" class="hidden px-2.5 py-1.5 bg-gray-800 hover:bg-gray-700 text-gray-300 rounded-lg text-xs transition">Cancel</button>
+          </form>
+          <div id="watchlist-list" class="max-h-48 overflow-y-auto border border-gray-800 bg-[#080d19]/45 rounded-lg p-2.5 flex flex-col gap-2">
+            <div class="flex items-center justify-center p-4">
+              <svg class="w-4 h-4 animate-spin text-blue-400 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12a9 9 0 11-6.219-8.56"/></svg>
+              <span class="text-[11px] text-gray-400 font-mono">Syncing Ledger Cards...</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- TRANSACTION FORM -->
+        <form id="compliance-form" onsubmit="runAudit(event)" class="bg-[#0c1222] border border-[#1e293b] rounded-xl p-6 flex flex-col gap-5 relative overflow-hidden">
+          <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-500 to-indigo-500"></div>
+          <div class="flex items-center justify-between border-b border-gray-800 pb-3">
+            <h3 class="text-base font-medium text-white font-display">Inbound Transaction Data Ingestion</h3>
+            <span class="text-xs text-gray-500 font-mono">API SECURE COMPLIANCE</span>
+          </div>
+
+          <!-- IMPORTER -->
+          <div class="border border-gray-800 bg-[#080d19]/60 rounded-xl p-4 flex flex-col gap-3">
+            <div class="flex items-center gap-1.5 text-xs font-semibold text-gray-300">
+              <svg class="w-3.5 h-3.5 text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11M8 10v11M12 10v11M16 10v11"/></svg>
+              IMPORTER REGISTER (BUYER)
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div><label class="block text-[10px] text-gray-400 uppercase font-mono mb-1">Company Registered Name</label>
+                <input id="f-imp-name" type="text" value="AL-SHAHRA TRADING CO" class="w-full bg-[#111827] border border-gray-800 focus:border-blue-500 rounded px-3 py-1.5 text-sm text-gray-100 focus:outline-none" required/></div>
+              <div><label class="block text-[10px] text-gray-400 uppercase font-mono mb-1">Jurisdiction / Country</label>
+                <input id="f-imp-country" type="text" value="Syria" class="w-full bg-[#111827] border border-gray-800 focus:border-blue-500 rounded px-3 py-1.5 text-sm text-gray-100 focus:outline-none" required/></div>
+            </div>
+            <div><label class="block text-[10px] text-gray-400 uppercase font-mono mb-1">HQ / Office Address</label>
+              <input id="f-imp-addr" type="text" value="Industrial Section, Damascus" class="w-full bg-[#111827] border border-gray-800 focus:border-blue-500 rounded px-3 py-1.5 text-sm text-gray-100 focus:outline-none" required/></div>
+          </div>
+
+          <!-- EXPORTER -->
+          <div class="border border-gray-800 bg-[#080d19]/60 rounded-xl p-4 flex flex-col gap-3">
+            <div class="flex items-center gap-1.5 text-xs font-semibold text-gray-300">
+              <svg class="w-3.5 h-3.5 text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+              EXPORTER REGISTER (SELLER)
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div><label class="block text-[10px] text-gray-400 uppercase font-mono mb-1">Company Registered Name</label>
+                <input id="f-exp-name" type="text" value="Apex Global Logistics" class="w-full bg-[#111827] border border-gray-800 focus:border-blue-500 rounded px-3 py-1.5 text-sm text-gray-100 focus:outline-none" required/></div>
+              <div><label class="block text-[10px] text-gray-400 uppercase font-mono mb-1">Destination Location Country</label>
+                <input id="f-exp-country" type="text" value="India" class="w-full bg-[#111827] border border-gray-800 focus:border-blue-500 rounded px-3 py-1.5 text-sm text-gray-100 focus:outline-none" required/></div>
+            </div>
+            <div><label class="block text-[10px] text-gray-400 uppercase font-mono mb-1">Operation Base Address</label>
+              <input id="f-exp-addr" type="text" value="12 Barakhamba Road, Connaught Place, New Delhi" class="w-full bg-[#111827] border border-gray-800 focus:border-blue-500 rounded px-3 py-1.5 text-sm text-gray-100 focus:outline-none" required/></div>
+          </div>
+
+          <!-- FINANCIALS -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div class="border border-gray-800 bg-[#080d19]/60 rounded-xl p-3">
+              <label class="block text-[10px] text-gray-400 uppercase font-mono mb-1">Invoiced Sum</label>
+              <div class="flex items-center bg-[#111827] border border-gray-800 rounded px-2 py-1">
+                <svg class="w-3.5 h-3.5 text-gray-400 mr-1 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+                <input id="f-amount" type="number" step="0.01" value="1250000.00" class="w-full bg-transparent border-none text-sm text-gray-100 focus:outline-none" required/>
+              </div>
+            </div>
+            <div class="border border-gray-800 bg-[#080d19]/60 rounded-xl p-3">
+              <label class="block text-[10px] text-gray-400 uppercase font-mono mb-1">MIME Currency</label>
+              <input id="f-currency" type="text" value="USD" class="w-full bg-[#111827] border border-gray-800 focus:outline-none focus:border-blue-500 rounded px-3 py-1 text-sm text-gray-100" required/>
+            </div>
+            <div class="border border-gray-800 bg-[#080d19]/60 rounded-xl p-3">
+              <label class="block text-[10px] text-gray-400 uppercase font-mono mb-1">Direct Issuing Bank</label>
+              <input id="f-bank" type="text" value="State Bank of India" class="w-full bg-[#111827] border border-gray-800 focus:outline-none focus:border-blue-500 rounded px-3 py-1 text-sm text-gray-100" required/>
+            </div>
+          </div>
+
+          <!-- PORTS -->
+          <div class="border border-gray-800 bg-[#080d19]/60 rounded-xl p-4 flex flex-col gap-3">
+            <div class="flex items-center gap-1.5 text-xs font-semibold text-gray-300">
+              <svg class="w-3.5 h-3.5 text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+              PORT &amp; VOYAGE LOGISTICS PATHWAY
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div><label class="block text-[10px] text-gray-400 uppercase font-mono mb-1">Port of Loading (Origins)</label>
+                <input id="f-pol" type="text" value="Mumbai Port Trust (Nhava Sheva)" class="w-full bg-[#111827] border border-gray-800 focus:outline-none focus:border-blue-500 rounded px-3 py-1.5 text-sm text-gray-100" required/></div>
+              <div><label class="block text-[10px] text-gray-400 uppercase font-mono mb-1">Port of Discharge (Destinations)</label>
+                <input id="f-pod" type="text" value="Port of Latakia" class="w-full bg-[#111827] border border-gray-800 focus:outline-none focus:border-blue-500 rounded px-3 py-1.5 text-sm text-gray-100" required/></div>
+            </div>
+          </div>
+
+          <!-- GOODS -->
+          <div class="border border-gray-800 bg-[#080d19]/60 rounded-xl p-3">
+            <label class="block text-[10px] text-gray-400 uppercase font-mono mb-1">Goods Description / Customs Manifest Listing</label>
+            <textarea id="f-goods" class="w-full bg-[#111827] border border-gray-800 focus:outline-none focus:border-blue-500 rounded px-3 py-1.5 text-sm text-gray-100 h-20" required>Industrial grade structural steel rods, bars, and support sheets</textarea>
+          </div>
+
+          <button id="audit-btn" type="submit"
+            class="w-full py-4 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white rounded-xl font-medium tracking-wide flex items-center justify-center gap-2 transition duration-200 cursor-pointer disabled:opacity-50">
+            <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+            RUN AUDIT INTELLIGENCE
+          </button>
+        </form>
+      </div>
+
+      <!-- RIGHT COLUMN: RESULTS -->
+      <div class="lg:col-span-6 flex flex-col gap-6">
+        <div class="bg-[#0c1222] border border-[#1e293b] rounded-xl p-6 h-full flex flex-col justify-between">
+          <div id="results-empty" class="flex flex-col items-center justify-center text-center py-24 my-auto gap-4">
+            <div class="p-4 bg-gray-500/5 border border-gray-800 rounded-full text-gray-500">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+            </div>
+            <div>
+              <h4 class="text-sm font-medium text-gray-300 uppercase tracking-wider font-display mb-1">Awaiting Transaction Log Input</h4>
+              <p class="text-xs text-gray-500 max-w-sm leading-relaxed">Ingest cargo payloads, currency parameters, and trade voyage routes on the left panel to trigger automatic structural auditing.</p>
+            </div>
+          </div>
+          <div id="results-content" class="hidden flex flex-col gap-6">
+            <div class="flex items-center justify-between border-b border-gray-800 pb-4">
+              <div>
+                <span class="text-[10px] text-gray-400 uppercase font-mono tracking-wider">Transaction Ledger Trace</span>
+                <h4 id="r-txn-id" class="text-sm font-semibold font-mono text-gray-300 block"></h4>
+              </div>
+              <div class="text-right">
+                <span class="text-[10px] text-gray-400 uppercase font-mono tracking-wider block">Evaluations Checked</span>
+                <span id="r-timestamp" class="text-xs text-gray-300 font-mono"></span>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="bg-[#080d19]/80 border border-gray-800 rounded-xl p-4 flex flex-col justify-center">
+                <span class="text-[10px] text-gray-400 uppercase font-mono block mb-1">Rules Ledger Flag</span>
+                <div id="r-status"></div>
+              </div>
+              <div class="bg-[#080d19]/80 border border-gray-800 rounded-xl p-4">
+                <div class="flex justify-between items-center mb-1">
+                  <span class="text-[10px] text-gray-400 uppercase font-mono">Risk Index Value</span>
+                  <span id="r-score-label" class="text-sm font-semibold font-mono"></span>
+                </div>
+                <div class="w-full bg-gray-800 h-2 rounded-full overflow-hidden">
+                  <div id="r-score-bar" class="h-full rounded-full risk-bar bg-emerald-500" style="width:2%"></div>
+                </div>
+              </div>
+            </div>
+            <div class="border border-gray-800 bg-[#080d19]/40 rounded-xl p-4">
+              <div class="flex items-center gap-1.5 text-xs font-semibold text-gray-300 border-b border-gray-800 pb-2 mb-3">
+                <svg class="w-3.5 h-3.5 text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                STATUTORY RECONCILIATION AUDIT LOG
+              </div>
+              <ul id="r-flags" class="flex flex-col gap-2"></ul>
+            </div>
+            <div id="r-ai-section" class="hidden border border-blue-900/30 bg-[#0b1426]/50 rounded-xl p-5 flex flex-col gap-4 relative overflow-hidden">
+              <div class="flex items-center justify-between border-b border-blue-900/20 pb-2">
+                <div class="flex items-center gap-2">
+                  <span class="flex h-2 w-2 relative"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span></span>
+                  <h4 class="text-xs font-semibold uppercase font-display text-blue-400 tracking-wider">Gemini Autonomous AI Compliance Report</h4>
+                </div>
+                <span class="text-[10px] bg-blue-500/10 text-blue-300 font-mono px-2 py-0.5 rounded border border-blue-500/20">GEMINI 2.0 FLASH</span>
+              </div>
+              <div><span class="text-[10px] text-gray-400 uppercase font-mono block mb-1">Grounded Structural Narrative</span>
+                <p id="r-ai-summary" class="text-xs text-gray-300 leading-relaxed"></p></div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                <div class="bg-[#050914]/80 border border-gray-800/80 p-3 rounded-lg">
+                  <span class="text-[10px] text-red-400 uppercase font-mono block mb-1">Watchlists &amp; Sanctions Check</span>
+                  <p id="r-ai-ofac" class="text-xs text-gray-300 leading-relaxed"></p>
+                </div>
+                <div class="bg-[#050914]/80 border border-gray-800/80 p-3 rounded-lg">
+                  <span class="text-[10px] text-amber-500 uppercase font-mono block mb-1">Cargo &amp; Dual-Use Technology Check</span>
+                  <p id="r-ai-goods" class="text-xs text-gray-300 leading-relaxed"></p>
+                </div>
+              </div>
+              <div><span class="text-[10px] text-blue-400 uppercase font-mono block mb-1.5">Remediation Steps Recommended</span>
+                <ul id="r-ai-steps" class="flex flex-col gap-1.5"></ul></div>
+            </div>
+          </div>
+          <div class="border-t border-gray-800 pt-4 mt-6 flex justify-between items-center text-[10px] text-gray-500 font-mono">
+            <span>SECURITY CLASSIFIED</span><span>SYSTEM CORE OPERATIONAL</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════ RAG TAB -->
+  <div id="tab-rag" class="tab-panel fade-in">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+      <!-- SIDEBAR -->
+      <div class="lg:col-span-4 flex flex-col gap-6">
+        <!-- DROP ZONE -->
+        <div id="drop-zone" ondragenter="handleDrag(event)" ondragover="handleDrag(event)" ondragleave="handleDrag(event)" ondrop="handleDrop(event)"
+          class="bg-[#0c1222] border-2 border-dashed border-gray-800 hover:border-gray-700 rounded-xl p-5 text-center flex flex-col items-center justify-center gap-3 relative cursor-pointer"
+          onclick="document.getElementById('file-input').click()">
+          <input id="file-input" type="file" accept=".txt,.md,.json,.csv,.pdf,.docx" class="hidden" onchange="selectFile(event)"/>
+          <div id="dz-icon">
+            <svg class="w-8 h-8 text-blue-400 animate-bounce mx-auto" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0018 9h-1.26A8 8 0 103 16.3"/></svg>
+          </div>
+          <div>
+            <h4 id="dz-title" class="text-xs font-semibold text-gray-300 font-display mb-1 uppercase tracking-wider">Load Inbound Compliance Manual</h4>
+            <p class="text-[11px] text-gray-500 max-w-xs leading-relaxed">Drag &amp; Drop trade policy sheets (.txt, .md, .json, .pdf, .docx) or <span class="text-blue-400 font-medium">browse files</span>.</p>
+          </div>
+        </div>
+
+        <div id="upload-status" class="hidden text-xs bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-3.5 py-2.5 rounded-lg font-mono"></div>
+
+        <!-- DOC LIST -->
+        <div class="bg-[#0c1222] border border-[#1e293b] rounded-xl p-5 flex flex-col gap-4">
+          <div class="flex items-center justify-between border-b border-gray-800 pb-2.5">
+            <div class="flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>
+              <h4 class="text-xs font-semibold tracking-wider text-white uppercase font-display">Indexed Knowledge Base</h4>
+            </div>
+            <span id="doc-count" class="text-[10px] bg-blue-500/10 text-blue-400 px-2 py-0.5 rounded font-mono font-bold">3 FILES</span>
+          </div>
+          <div id="doc-list" class="flex flex-col gap-2 max-h-72 overflow-y-auto pr-1"></div>
+          <div class="mt-2 pt-3 border-t border-gray-800">
+            <h5 class="text-[10px] text-gray-400 font-mono mb-2 uppercase tracking-wide">Pre-loaded Manual Excerpts committed:</h5>
+            <div class="flex flex-col gap-1.5 text-[10px] text-gray-400">
+              <div class="flex items-center gap-1"><span class="text-emerald-500">&bull;</span><span>OFAC Sanctions &amp; Asset Control (OFAC-T-45)</span></div>
+              <div class="flex items-center gap-1"><span class="text-emerald-500">&bull;</span><span>ICC UCP 600 Letter of Credit Regulations</span></div>
+              <div class="flex items-center gap-1"><span class="text-emerald-500">&bull;</span><span>FATF Trade Money Laundering Signals</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RAG MAIN -->
+      <div class="lg:col-span-8 flex flex-col gap-6">
+        <div class="bg-[#0c1222] border border-[#1e293b] rounded-xl p-6 flex flex-col gap-6">
+          <div class="flex items-center justify-between border-b border-gray-800 pb-3">
+            <div>
+              <h3 class="text-base font-semibold font-display text-white">Grounded Regulatory Q&amp;A System</h3>
+              <p class="text-xs text-gray-400">Query compliance guidelines. Answers are generated by Gemini, strictly verified and grounded using references.</p>
+            </div>
+            <span class="text-xs bg-[#111c32] text-blue-400 border border-blue-500/20 px-2.5 py-1 rounded font-mono">VECTOR MATCHING RAG</span>
+          </div>
+
+          <!-- QUICK PROMPTS -->
+          <div class="flex flex-col gap-2">
+            <span class="text-[10px] text-gray-400 uppercase font-mono tracking-wider">Operational Queries Suggestions</span>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="quickQuery('What are the sanctions parameters for Port of Latakia transactions under compliance rules?')"
+                class="text-xs px-3 py-1.5 bg-[#111827] hover:bg-[#1f2937] text-blue-300 hover:text-white rounded-lg border border-gray-800 hover:border-blue-500/20 transition cursor-pointer text-left">🚢 Port of Latakia guidelines?</button>
+              <button onclick="quickQuery('How does FATF define high-risk Trade-Based Money Laundering indicators?')"
+                class="text-xs px-3 py-1.5 bg-[#111827] hover:bg-[#1f2937] text-blue-300 hover:text-white rounded-lg border border-gray-800 hover:border-blue-500/20 transition cursor-pointer text-left">💰 FATF money laundering indicators?</button>
+              <button onclick="quickQuery('What are Article 14 presentation timelines in ICC UCP 600 regulations?')"
+                class="text-xs px-3 py-1.5 bg-[#111827] hover:bg-[#1f2937] text-blue-300 hover:text-white rounded-lg border border-gray-800 hover:border-blue-500/20 transition cursor-pointer text-left">📄 UCP 600 Article 14 rules?</button>
+            </div>
+          </div>
+
+          <!-- QUERY FORM -->
+          <form onsubmit="runRAG(event)" class="flex gap-2">
+            <div class="flex-1 bg-[#111827] border border-gray-800 focus-within:border-blue-500 rounded-xl px-4 py-3 flex items-center gap-3">
+              <svg class="w-5 h-5 text-gray-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input id="rag-question" type="text" placeholder="e.g. Under OFAC Part 500, what are the primary restrictions regarding trade transactions?"
+                class="w-full bg-transparent border-none text-sm text-gray-100 focus:outline-none placeholder-gray-500" required/>
+            </div>
+            <button id="rag-btn" type="submit"
+              class="px-6 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-medium rounded-xl text-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50">
+              <svg class="w-4 h-4 text-blue-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              SUBMIT RAG
+            </button>
+          </form>
+
+          <!-- RAG OUTPUT -->
+          <div class="border border-gray-800 bg-[#080d19]/50 rounded-xl p-5 flex flex-col gap-5 min-h-[300px]">
+            <div id="rag-loading" class="hidden flex-col items-center justify-center text-center my-auto py-16 gap-4">
+              <svg class="w-8 h-8 animate-spin text-blue-500 mx-auto" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12a9 9 0 11-6.219-8.56"/></svg>
+              <div>
+                <p class="text-sm font-semibold tracking-wide uppercase font-mono text-gray-300">Searching Knowledge Index</p>
+                <p class="text-xs text-gray-500 max-w-sm mt-1 leading-relaxed">Parsing committed regulation sheets context and generating grounded responses with Gemini AI Core...</p>
+              </div>
+            </div>
+            <div id="rag-result" class="hidden flex-col gap-6">
+              <div class="flex items-center justify-between border-b border-gray-800 pb-3">
+                <div class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse-slow"></span><span class="text-xs text-emerald-400 font-mono font-medium">Grounded Context Approved</span></div>
+                <span class="text-[10px] text-gray-500 font-mono">VERIFIED SOURCE CITATION MATCH</span>
+              </div>
+              <div><span class="text-[10px] text-blue-400 uppercase font-mono block mb-2 font-semibold">Gemini Grounded Intelligence Answer:</span>
+                <p id="rag-answer" class="text-sm text-gray-200 leading-relaxed bg-[#0c1222] border border-blue-900/10 p-4 rounded-xl"></p></div>
+              <div class="flex flex-col gap-3">
+                <div class="flex items-center gap-1.5 text-xs text-gray-300 font-mono font-medium">
+                  <svg class="w-3.5 h-3.5 text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                  REPRESENTATIVE SOURCE CITATION SEGMENTS USED IN ANALYSIS:
+                </div>
+                <div id="rag-sources" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+              </div>
+            </div>
+            <div id="rag-empty" class="flex flex-col items-center justify-center text-center py-20 my-auto gap-4">
+              <div class="p-4 bg-gray-500/5 border border-gray-800 rounded-full text-gray-500">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              </div>
+              <div>
+                <h4 class="text-sm font-medium text-gray-300 uppercase tracking-wider font-display mb-1">Awaiting Grounded Search Command</h4>
+                <p class="text-xs text-gray-500 max-w-sm leading-relaxed">Formulate a complex regulation check, or click on any of our prompt tags to retrieve and synthesize exact regulatory clauses instantly.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+// ─── DATA ────────────────────────────────────────────────────────────────────
+const SPEC_OFAC = `--- OFAC GLOBAL TRADE CONTROL STANDARD (OFAC-T-45) ---
+Under OFAC Part 500 regulations, transactions involving sanctioned states—including Syria, Iran, and North Korea—are strictly prohibited.
+Article 2.2: Dual-Use items are materials that can serve civil or military uses. Specialized structural steel sheets or micro-controllers require dual-use validation certificates.
+Article 5.1: Any entity identified on secondary watchlist files (e.g., AL-SHAHRA TRADING CO, VANDELAY GLOBAL INC) must be instantly flagged with transaction holds.
+Article 9.4: Standard administrative penalties for unauthorized sanctions matches start at $356,000 per violation.`;
+
+const SPEC_UCP = `--- ICC UCP 600 LETTER OF CREDIT COMPLIANCE DIRECTIVES ---
+Under Article 14, standard examination periods for presentation of documents under Letters of Credit is truncated to a maximum of five banking days.
+Article 19: Multimodal transport rules apply when loading and discharge operations involve multiple carriage styles.
+Article 24: Operational discharge records must perfectly match port listings. Consignment documents listing Port of Latakia require additional routing audit papers.`;
+
+const SPEC_FATF = `--- FATF TRADE-BASED MONEY LAUNDERING (TBML) COMPLIANCE ---
+Indicators of high-risk TBML include:
+1. Significant over-invoicing or under-invoicing of goods value against international averages.
+2. Carousel or phantom shipments where cargo listed doesn't physically pass loading stations.
+3. High frequency USD transactions routed via complex issuing bank pathways exceeding $1,000,000 threshold.
+4. Cargo specifications mismatch between customs declaration slips and trade invoices.`;
+
+let documents = [
+  { id: 'ofac-1', filename: 'OFAC_Control_Standard_T45.txt', content: SPEC_OFAC },
+  { id: 'ucp-1',  filename: 'ICC_UCP600_Directives.txt',     content: SPEC_UCP  },
+  { id: 'fatf-1', filename: 'FATF_TBML_Indicators_Manual.txt', content: SPEC_FATF }
+];
+
+let isAuthorized = true;
+let editingEntity = null;
+
+// ─── TABS ────────────────────────────────────────────────────────────────────
+function switchTab(tab) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  document.getElementById('tab-btn-compliance').className = 'flex-1 flex items-center justify-center gap-2 py-3.5 text-sm font-medium transition-all ' +
+    (tab === 'compliance' ? 'bg-[#111827] text-blue-400 border-b-2 border-blue-500' : 'text-gray-400 hover:text-white');
+  document.getElementById('tab-btn-rag').className = 'flex-1 flex items-center justify-center gap-2 py-3.5 text-sm font-medium transition-all ' +
+    (tab === 'rag' ? 'bg-[#111827] text-blue-400 border-b-2 border-blue-500' : 'text-gray-400 hover:text-white');
+}
+
+// ─── AUTH TOGGLE ─────────────────────────────────────────────────────────────
+function toggleAuth() {
+  isAuthorized = !isAuthorized;
+  document.getElementById('auth-track').className = 'w-8 h-4 rounded-full transition-colors ' + (isAuthorized ? 'bg-amber-500' : 'bg-gray-700');
+  document.getElementById('auth-knob').className = 'toggle-knob absolute top-0.5 left-0.5 bg-white w-3 h-3 rounded-full ' + (isAuthorized ? 'translate-x-4' : 'translate-x-0');
+  showWatchlistMsg('Authorization tier: ' + (isAuthorized ? 'Officer Granted' : 'General Access Restricted'), false);
+}
+
+function showWatchlistMsg(msg, isError) {
+  const el = document.getElementById('watchlist-msg');
+  el.textContent = msg;
+  el.className = 'text-xs mb-3 px-3.5 py-2 rounded-lg font-mono ' + (isError ? 'bg-red-500/10 text-red-400 border border-red-500/15' : 'bg-blue-500/10 text-blue-300 border border-blue-500/15');
+  el.classList.remove('hidden');
+  setTimeout(() => el.classList.add('hidden'), 4000);
+}
+
+// ─── WATCHLIST ───────────────────────────────────────────────────────────────
+async function loadWatchlist() {
+  try {
+    const res = await fetch('/api/watchlist');
+    const data = await res.json();
+    renderWatchlist(data.watchlist || []);
+  } catch(e) { console.error('Watchlist load failed', e); }
+}
+
+function renderWatchlist(list) {
+  const el = document.getElementById('watchlist-list');
+  if (list.length === 0) {
+    el.innerHTML = '<div class="text-center py-4 text-xs text-gray-500 font-mono">No counterparties listed in sanction records.</div>';
+    return;
+  }
+  el.innerHTML = list.map(ent => `
+    <div class="flex items-center justify-between p-2.5 rounded-lg border text-xs font-mono ${editingEntity === ent ? 'bg-amber-500/10 border-amber-500/25 text-amber-300' : 'bg-[#0a0f1d] border-gray-800 hover:bg-[#111827] text-gray-300'}">
+      <div class="flex items-center gap-2 overflow-hidden">
+        <span class="w-1.5 h-1.5 rounded-full bg-red-500 shrink-0"></span>
+        <span class="truncate uppercase pr-2">${ent}</span>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button onclick="editEntity('${ent}')" class="text-[10px] bg-blue-500/10 hover:bg-blue-500/20 text-blue-400 px-2 py-0.5 rounded">EDIT</button>
+        <button onclick="deleteEntity('${ent}')" class="text-[10px] bg-red-500/10 hover:bg-red-500/20 text-red-400 px-2 py-0.5 rounded">DELETE</button>
+      </div>
+    </div>`).join('');
+}
+
+async function handleWatchlistSubmit(e) {
+  e.preventDefault();
+  if (!isAuthorized) { showWatchlistMsg('ERROR: Authorized Officer clearance required.', true); return; }
+  const entity = document.getElementById('watchlist-input').value.trim();
+  if (!entity) return;
+  const payload = { entity, old_entity: editingEntity || undefined };
+  try {
+    const res = await fetch('/api/watchlist', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload) });
+    const data = await res.json();
+    if (data.success) {
+      renderWatchlist(data.watchlist);
+      showWatchlistMsg(editingEntity ? 'Entity modified successfully.' : 'Entity sanctioned successfully.', false);
+      document.getElementById('watchlist-input').value = '';
+      editingEntity = null;
+      document.getElementById('watchlist-submit-btn').textContent = 'Add Entity';
+      document.getElementById('watchlist-submit-btn').className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold transition bg-blue-600 hover:bg-blue-500 text-white';
+      document.getElementById('watchlist-cancel-btn').classList.add('hidden');
+    }
+  } catch(err) { showWatchlistMsg('Failed to transmit sanction instructions.', true); }
+}
+
+function editEntity(ent) {
+  editingEntity = ent;
+  document.getElementById('watchlist-input').value = ent;
+  document.getElementById('watchlist-submit-btn').textContent = 'Update';
+  document.getElementById('watchlist-submit-btn').className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold transition bg-amber-600 hover:bg-amber-500 text-white';
+  document.getElementById('watchlist-cancel-btn').classList.remove('hidden');
+  showWatchlistMsg('Editing entity: ' + ent, false);
+}
+
+function cancelEdit() {
+  editingEntity = null;
+  document.getElementById('watchlist-input').value = '';
+  document.getElementById('watchlist-submit-btn').textContent = 'Add Entity';
+  document.getElementById('watchlist-submit-btn').className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold transition bg-blue-600 hover:bg-blue-500 text-white';
+  document.getElementById('watchlist-cancel-btn').classList.add('hidden');
+}
+
+async function deleteEntity(ent) {
+  if (!isAuthorized) { showWatchlistMsg('ERROR: Authorized Officer clearance required.', true); return; }
+  try {
+    const res = await fetch('/api/watchlist/' + encodeURIComponent(ent), { method:'DELETE' });
+    const data = await res.json();
+    if (data.success) {
+      renderWatchlist(data.watchlist);
+      showWatchlistMsg('Entity removed from legal watch list.', false);
+      if (editingEntity === ent) cancelEdit();
+    }
+  } catch(err) { console.error('Delete failed', err); }
+}
+
+// ─── PRESETS ─────────────────────────────────────────────────────────────────
+function loadPreset(type) {
+  const presets = {
+    safe:      ['EU Heavy Metal Distribution','Netherlands','45 Harbor Quay, Rotterdam','Apex Global Logistics','India','12 Barakhamba Road, Connaught Place, New Delhi',450000,'EUR','ING Bank NV','Port of Nhava Sheva, Mumbai','Port of Rotterdam','Standard building grade low-carbon structural wire coils'],
+    sanction:  ['AL-SHAHRA TRADING CO','Syria','Industrial Section, Damascus','Apex Global Logistics','India','12 Barakhamba Road, Connaught Place, New Delhi',1250000,'USD','State Bank of India','Mumbai Port Trust (Nhava Sheva)','Port of Latakia','Industrial grade structural steel rods, bars, and support sheets'],
+    ports:     ['Med Trade Hub Ltd','Lebanon','Downtown Commercial, Beirut','Siam Cargo Group','Thailand','90 Phayathai Road, Bangkok',890000,'USD','Bangkok Bank','Port of Laem Chabang','Port of Tripoli','Electronic components, capacitors, and dual-use power regulators'],
+    highvalue: ['Global Grain Sourcing Corp','United Kingdom','One London Wall, London EC2N','AgriCorp International Inc','United States','120 Wheatfield Ave, Des Moines, Iowa',7200000,'USD','JPMorgan Chase Bank','Port of Houston','Port of Southampton','Bulk agricultural feed stock and animal nutrition compounds']
+  };
+  const p = presets[type];
+  document.getElementById('f-imp-name').value = p[0];
+  document.getElementById('f-imp-country').value = p[1];
+  document.getElementById('f-imp-addr').value = p[2];
+  document.getElementById('f-exp-name').value = p[3];
+  document.getElementById('f-exp-country').value = p[4];
+  document.getElementById('f-exp-addr').value = p[5];
+  document.getElementById('f-amount').value = p[6];
+  document.getElementById('f-currency').value = p[7];
+  document.getElementById('f-bank').value = p[8];
+  document.getElementById('f-pol').value = p[9];
+  document.getElementById('f-pod').value = p[10];
+  document.getElementById('f-goods').value = p[11];
+}
+
+// ─── COMPLIANCE AUDIT ────────────────────────────────────────────────────────
+async function runAudit(e) {
+  e.preventDefault();
+  const btn = document.getElementById('audit-btn');
+  btn.disabled = true;
+  btn.innerHTML = '<svg class="w-5 h-5 animate-spin text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12a9 9 0 11-6.219-8.56"/></svg> RUNNING HEAVY REAL-TIME COMPLIANCE AUDITING...';
+
+  const payload = {
+    importer: { name: document.getElementById('f-imp-name').value, country: document.getElementById('f-imp-country').value, address: document.getElementById('f-imp-addr').value },
+    exporter: { name: document.getElementById('f-exp-name').value, country: document.getElementById('f-exp-country').value, address: document.getElementById('f-exp-addr').value },
+    financials: { amount: parseFloat(document.getElementById('f-amount').value)||0, currency: document.getElementById('f-currency').value, issuingBank: document.getElementById('f-bank').value, expiryDate: '2027-12-31' },
+    portOfLoading: document.getElementById('f-pol').value,
+    portOfDischarge: document.getElementById('f-pod').value,
+    goodsDescription: document.getElementById('f-goods').value
+  };
+
+  try {
+    const res = await fetch('/api/trade/comply', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload) });
+    const data = await res.json();
+    renderResults(data);
+  } catch(err) { console.error('Audit failed', err); }
+  finally {
+    btn.disabled = false;
+    btn.innerHTML = '<svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg> RUN AUDIT INTELLIGENCE';
+  }
+}
+
+function renderResults(data) {
+  document.getElementById('results-empty').classList.add('hidden');
+  const rc = document.getElementById('results-content');
+  rc.classList.remove('hidden');
+
+  const rr = data.rulesReport;
+  document.getElementById('r-txn-id').textContent = rr.transactionId;
+  document.getElementById('r-timestamp').textContent = new Date(rr.timestamp).toLocaleTimeString();
+
+  const scoreBar = document.getElementById('r-score-bar');
+  const scoreLabel = document.getElementById('r-score-label');
+  const pct = rr.riskScore || 2;
+  scoreBar.style.width = pct + '%';
+  scoreBar.className = 'h-full rounded-full risk-bar ' + (rr.riskScore >= 60 ? 'bg-red-500' : rr.riskScore > 0 ? 'bg-amber-400' : 'bg-emerald-500');
+  scoreLabel.textContent = rr.riskScore + ' / 100';
+  scoreLabel.className = 'text-sm font-semibold font-mono ' + (rr.riskScore >= 60 ? 'text-red-500' : rr.riskScore > 0 ? 'text-amber-400' : 'text-emerald-400');
+
+  const statusEl = document.getElementById('r-status');
+  if (rr.status === 'PASSED') {
+    statusEl.innerHTML = '<div class="flex items-center gap-2 text-emerald-400 font-semibold text-lg"><svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>PASSED (CLEAN)</div>';
+  } else if (rr.status === 'REVIEW_REQUIRED') {
+    statusEl.innerHTML = '<div class="flex items-center gap-2 text-amber-400 font-semibold text-lg animate-pulse-slow"><svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>REVIEW REQUIRED</div>';
+  } else {
+    statusEl.innerHTML = '<div class="flex items-center gap-2 text-red-500 font-semibold text-lg"><svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>REJECTED (HOLD)</div>';
+  }
+
+  const flagsEl = document.getElementById('r-flags');
+  if (rr.flags.length === 0) {
+    flagsEl.innerHTML = '<li class="text-xs text-emerald-400 bg-emerald-500/5 border border-emerald-500/10 p-2.5 rounded-lg flex items-center gap-2"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Zero structural watchlists triggered on general database ledger lookup checks.</li>';
+  } else {
+    flagsEl.innerHTML = rr.flags.map(flag => {
+      const isCrit = flag.startsWith('CRITICAL');
+      const isWarn = flag.startsWith('WARNING');
+      const cls = isCrit ? 'bg-red-500/5 text-red-400 border-red-500/15' : isWarn ? 'bg-amber-500/5 text-amber-400 border-amber-500/15' : 'bg-blue-500/5 text-blue-300 border-blue-500/15';
+      const icon = isCrit
+        ? '<svg class="w-4 h-4 shrink-0 text-red-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>'
+        : '<svg class="w-4 h-4 shrink-0 text-amber-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>';
+      return `<li class="text-xs p-2.5 rounded-lg border flex items-start gap-2 ${cls}">${icon}<span class="leading-relaxed">${flag}</span></li>`;
+    }).join('');
+  }
+
+  const aiSec = document.getElementById('r-ai-section');
+  if (data.aiReport) {
+    aiSec.classList.remove('hidden');
+    document.getElementById('r-ai-summary').textContent = data.aiReport.analysisSummary;
+    document.getElementById('r-ai-ofac').textContent = data.aiReport.ofacRiskCheck;
+    document.getElementById('r-ai-goods').textContent = data.aiReport.goodsCheck;
+    document.getElementById('r-ai-steps').innerHTML = (data.aiReport.recommendedSteps || []).map((s,i) =>
+      `<li class="text-xs text-gray-300 flex items-start gap-2"><span class="text-blue-500 font-semibold font-mono text-[11px] mt-0.5">[${i+1}]</span><span class="leading-relaxed">${s}</span></li>`
+    ).join('');
+  } else { aiSec.classList.add('hidden'); }
+}
+
+// ─── RAG ─────────────────────────────────────────────────────────────────────
+function quickQuery(q) {
+  document.getElementById('rag-question').value = q;
+  submitRAG(q);
+}
+
+function runRAG(e) {
+  e.preventDefault();
+  submitRAG(document.getElementById('rag-question').value);
+}
+
+async function submitRAG(question) {
+  if (!question.trim()) return;
+  document.getElementById('rag-loading').classList.remove('hidden');
+  document.getElementById('rag-loading').style.display = 'flex';
+  document.getElementById('rag-result').classList.add('hidden');
+  document.getElementById('rag-empty').classList.add('hidden');
+  const btn = document.getElementById('rag-btn');
+  btn.disabled = true;
+
+  try {
+    const res = await fetch('/api/rag/query', {
+      method: 'POST', headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ question, documents })
+    });
+    const data = await res.json();
+    renderRAG(data);
+  } catch(err) { console.error('RAG failed', err); }
+  finally {
+    document.getElementById('rag-loading').classList.add('hidden');
+    document.getElementById('rag-loading').style.display = 'none';
+    btn.disabled = false;
+  }
+}
+
+function renderRAG(data) {
+  document.getElementById('rag-answer').textContent = data.answer;
+  const src = document.getElementById('rag-sources');
+  src.innerHTML = (data.sourcesUsed || []).map((s, i) => `
+    <div class="bg-[#050912] border border-gray-800/80 p-4 rounded-xl font-mono flex flex-col gap-2.5 relative overflow-hidden">
+      <div class="absolute top-0 left-0 w-1 h-full bg-blue-500/55"></div>
+      <div class="flex items-center justify-between text-[10px] text-blue-400 border-b border-gray-900 pb-1.5">
+        <span class="truncate pr-4 uppercase">MATCH CHUNK #${i+1}</span>
+        <span class="truncate max-w-xs">${s.file}</span>
+      </div>
+      <p class="text-[11px] text-gray-400 leading-relaxed whitespace-pre-wrap pl-1.5">"${s.fragment}"</p>
+    </div>`).join('');
+  const rr = document.getElementById('rag-result');
+  rr.classList.remove('hidden');
+  rr.style.display = 'flex';
+}
+
+// ─── DOCUMENT UPLOAD ─────────────────────────────────────────────────────────
+function renderDocList() {
+  document.getElementById('doc-count').textContent = documents.length + ' FILES';
+  document.getElementById('doc-list').innerHTML = documents.map(doc => `
+    <div class="p-3 bg-[#080d19]/80 border border-gray-800 rounded-lg flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 overflow-hidden">
+        <svg class="w-3.5 h-3.5 text-blue-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        <span class="text-xs text-gray-300 font-mono truncate">${doc.filename}</span>
+      </div>
+      <button onclick="removeDoc('${doc.id}')" class="text-gray-500 hover:text-red-400 text-xs shrink-0 font-bold px-1.5 py-0.5 rounded hover:bg-red-500/10 transition">REMOVE</button>
+    </div>`).join('');
+}
+
+function removeDoc(id) {
+  documents = documents.filter(d => d.id !== id);
+  renderDocList();
+}
+
+function handleDrag(e) {
+  e.preventDefault(); e.stopPropagation();
+  const dz = document.getElementById('drop-zone');
+  if (e.type === 'dragenter' || e.type === 'dragover') {
+    dz.classList.add('border-blue-500','bg-blue-500/5');
+  } else {
+    dz.classList.remove('border-blue-500','bg-blue-500/5');
+  }
+}
+
+function handleDrop(e) {
+  e.preventDefault(); e.stopPropagation();
+  document.getElementById('drop-zone').classList.remove('border-blue-500','bg-blue-500/5');
+  if (e.dataTransfer.files && e.dataTransfer.files[0]) processFile(e.dataTransfer.files[0]);
+}
+
+function selectFile(e) {
+  if (e.target.files && e.target.files[0]) processFile(e.target.files[0]);
+}
+
+function processFile(file) {
+  document.getElementById('dz-title').textContent = 'Performing High-Accuracy Parsing...';
+  const statusEl = document.getElementById('upload-status');
+  statusEl.textContent = `Ingesting and performing high-precision extraction on "${file.name}"...`;
+  statusEl.classList.remove('hidden');
+
+  const reader = new FileReader();
+  reader.onload = async (e) => {
+    try {
+      const bin = e.target.result;
+      const base64Content = bin.split(',')[1] || bin;
+      const res = await fetch('/api/rag/extract', {
+        method: 'POST', headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({ filename: file.name, mimeType: file.type, base64: base64Content })
+      });
+      const data = await res.json();
+      if (data.success && data.extractedText) {
+        documents.push({ id: Math.random().toString(36).substring(2,11), filename: file.name, content: data.extractedText });
+        renderDocList();
+        statusEl.textContent = `Document "${file.name}" successfully parsed and indexed! (${data.extCharLength} chars extraction)`;
+      } else {
+        statusEl.textContent = `Extraction failed: ${data.error || 'File format exception received.'}`;
+      }
+    } catch(err) {
+      statusEl.textContent = 'Error: Inbound manuals parser failed.';
+    } finally {
+      document.getElementById('dz-title').textContent = 'Load Inbound Compliance Manual';
+      setTimeout(() => statusEl.classList.add('hidden'), 6000);
+    }
+  };
+  reader.readAsDataURL(file);
+}
+
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+renderDocList();
+loadWatchlist();
+</script>
+</body>
+</html>
