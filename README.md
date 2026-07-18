@@ -1,6 +1,6 @@
-# TradeOS — Compliance AI
+# Trade — Compliance AI
 
-**TradeOS — Compliance AI** is an intelligent trade finance portal designed to streamline and automate regulatory compliance checks. By combining a statutory rule engine with the power of Gemini AI, the platform evaluates trade documentation against complex legal and compliance standards, ensuring faster processing and reduced risk.
+**Trade — Compliance AI** is an intelligent trade finance portal designed to streamline and automate regulatory compliance checks. By combining a statutory rule engine with the power of Gemini AI, the platform evaluates trade documentation against complex legal and compliance standards, ensuring faster processing and reduced risk.
 
 ## Setup
 
